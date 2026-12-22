@@ -20,6 +20,6 @@ export default async function Page(p:Props){
  const t=therapists[i]
  const schema={"@type":"Person",name:t.name,jobTitle:"นักกายภาพบำบัด",identifier:t.license,image:origin+t.image,worksFor:{"@id":origin+"/#clinic"}}
  return <Guide title={title} path={path} image={t.image} alt={t.alt}>
- <section><h2>ใบอนุญาตประกอบวิชาชีพ {t.license}</h2><ul>{t.education.map(e=><li key={e}>{e}</li>)}</ul><p>ต้องการนัดกับ{t.name} แจ้งชื่อผู้ให้บริการและช่วงเวลาที่สะดวกผ่าน LINE แล้วรอการยืนยันจากคลินิก</p><a href="/#physiotherapists">ดูทีมและเวลาปฏิบัติงาน</a></section>
+ <section><h2>ใบอนุญาตประกอบวิชาชีพ {t.license}</h2><ul>{t.education.map(e=><li key={e}>{e}</li>)}</ul><p>อยากนัดกับ{t.name}? ทัก LINE บอกชื่อคนที่อยากนัดและเวลาที่สะดวก แล้วรอคลินิกยืนยันคิว</p><a href="/#physiotherapists">ดูตารางออกตรวจของทีม</a></section>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org",url:origin+path,...schema})}}/></Guide>
 }

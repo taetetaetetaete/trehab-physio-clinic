@@ -29,7 +29,7 @@ const copy=[
   ],
   [
     "Running Rehabilitation",
-    "ถ้ากิโลเมตรเดิมทำให้เจ็บซ้ำ ลองนำบันทึกการวิ่งมาให้เราช่วยดูว่าควรเริ่มปรับระยะ ความเร็ว หรือการฝึกกำลังก่อน",
+    "วิ่งถึงระยะเดิมแล้วเจ็บทุกครั้งไหม? เอาบันทึกการซ้อมมาด้วย เราจะช่วยดูว่าควรปรับระยะ ความเร็ว หรือฝึกกล้ามเนื้อส่วนไหนเพิ่ม",
     "ระยะที่วิ่งสบายและอาการในเช้าหลังซ้อม ก่อนเพิ่มความหนักครั้งต่อไป",
     "บทความทบทวนเรื่อง IT band ในนักวิ่งพิจารณาทั้งกลไกการเคลื่อนไหวและการฝึก เหมาะสำหรับอ่านต่อเมื่อมีอาการข้างเข่า",
     "Iliotibial band syndrome in runners",
@@ -61,7 +61,7 @@ const copy=[
   ],
   [
     "Manual Lymphatic Drainage",
-    "อยากรู้ว่าอาการบวมของคุณเหมาะกับการนวดระบายน้ำเหลืองไหม? เริ่มจากการประเมินสาเหตุและความปลอดภัย ก่อนเลือกวิธีดูแลที่ทำต่อได้ที่บ้าน",
+    "การนวดระบายน้ำเหลืองใช้แรงเบา ๆ เคลื่อนผิวหนัง อาการบวมมีหลายสาเหตุ เราจึงตรวจดูก่อนว่าควรนวดหรือพบแพทย์ก่อน",
     "ติดตามความตึงของผิว อาการบวม และความคล่องตัวในการใช้งานแขนหรือขา",
     "NHS อธิบายว่าการนวดระบายน้ำเหลืองเป็นส่วนหนึ่งของการดูแลภาวะบวมน้ำเหลือง ร่วมกับการดูแลผิว การเคลื่อนไหว และการใช้แรงรัดตามข้อบ่งชี้",
     "NHS · Lymphoedema treatment",
@@ -77,7 +77,7 @@ async function details({params}:Props){
  const i=keys.indexOf(slug)
  if(i<0)return notFound()
  const title=services[i][1]+" เชียงราย"
- const description=services[i][2]+" · "+services[i][3]
+ const description=copy[i][1]+" นัดประเมินที่ TREHAB เชียงราย โทร 092-939-0919"
  const path="/services/"+slug
  return {i,path,title,description}
 }
@@ -95,21 +95,21 @@ export default async function Page(p:Props){
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":[{...schema,url:origin+path},crumbs]})}}/>
  <header className="shell"><a href="/"><img src="/assets/trehab-logo-current.svg" alt="TREHAB หน้าแรก" width="146" height="55"/></a><nav><a href="/#services">บริการทั้งหมด</a><a href="/articles">บทความ</a><a href="/#contact">ติดต่อ</a></nav></header>
  <div className="trehab-feature"><div className="shell">
- <div><small><MapPin/>TREHAB · เชียงราย</small><h1>{thai}</h1><strong lang="en">{en}</strong><p>{lead}</p>{actions}<a className="trehab-team-link" href="/#physiotherapists">รู้จักนักกายภาพบำบัดที่ดูแลคุณ</a></div>
+ <div><small><MapPin/>TREHAB · เชียงราย</small><h1>{thai}</h1><strong lang="en">{en}</strong><p>{lead}</p>{actions}<a className="trehab-team-link" href="/#physiotherapists">รู้จักทีมกายภาพบำบัด</a></div>
  <figure><img src={"/assets/"+images[i]} alt={"ภาพประกอบบริการ "+name} fetchPriority="high"/></figure>
  </div></div>
  <div className="shell trehab-reading"><article>
- <small>PERSONAL CARE</small><h2>บริการนี้เหมาะกับใคร?</h2><p>เหมาะสำหรับผู้ที่{who}</p>
+ <small>PERSONAL CARE</small><h2>บริการนี้เหมาะกับใคร?</h2><p>เหมาะกับคนที่{who}</p>
  {(i===5||i===7)&&<aside><b>{q}?</b><p>{a}</p></aside>}
- <h2>จากการประเมินถึงการติดตามผล</h2>
- {([ [ClipboardCheck,"ประเมินครั้งแรก",test],[Activity,"วางแผนร่วมกัน",plan],[Goal,"ติดตามสิ่งที่เปลี่ยนไป",goal] ] as const).map(([Icon,h,t])=><div className="trehab-phase" key={h}><Icon/><div><h3>{h}</h3><p>{t}</p></div></div>)}
- <h2>ก่อนตัดสินใจนัดหมาย</h2>
+ <h2>มาครั้งแรก เราดูแลคุณยังไง?</h2>
+ {([ [ClipboardCheck,"ประเมินครั้งแรก",test],[Activity,"วางแผนร่วมกัน",plan],[Goal,"ดูว่าดีขึ้นแค่ไหน",goal] ] as const).map(([Icon,h,t])=><div className="trehab-phase" key={h}><Icon/><div><h3>{h}</h3><p>{t}</p></div></div>)}
+ <h2>คำถามก่อนจองคิว</h2>
  {i!==5&&i!==7&&<details open><summary>{q}?</summary><p>{a}</p></details>}
- <details><summary>ต้องเตรียมอะไรบ้าง?</summary><p>สวมเสื้อผ้าที่เคลื่อนไหวสะดวก เตรียมผลตรวจเดิม รายการยา และคำแนะนำจากแพทย์ถ้ามี เลือกกิจกรรมหนึ่งอย่างที่อยากกลับไปทำเพื่อคุยกับนักกายภาพบำบัด</p></details>
- <details><summary>ใช้เวลาเท่าไหร่และมีค่าใช้จ่ายอะไรบ้าง?</summary><p>เวลาและค่าใช้จ่ายขึ้นกับวิธีดูแล แจ้งชื่อบริการ “{thai}” และช่วงเวลาที่สะดวกทาง LINE เพื่อสอบถามค่าประเมิน ค่าบริการเพิ่มเติม และเวลาที่ต้องเผื่อก่อนยืนยันนัด</p></details>
- <aside><small><BookOpen/>หลักฐานประกอบการตัดสินใจ</small><p>{evidence}</p><a href={url} target="_blank" rel="noreferrer">{label}</a></aside>
+ <details><summary>ต้องเตรียมอะไรบ้าง?</summary><p>ใส่เสื้อผ้าที่ขยับสะดวก ถ้ามีผลตรวจ รายการยา หรือคำแนะนำจากแพทย์ เตรียมไว้ให้เราดูด้วย</p></details>
+ <details><summary>ใช้เวลานานไหม ราคาเท่าไหร่?</summary><p>ขึ้นอยู่กับวิธีรักษา ทัก LINE แล้วบอกว่าสนใจ “{thai}” เราจะช่วยเช็กเวลา ค่าประเมิน และค่าใช้จ่ายอื่น ๆ ก่อนจอง</p></details>
+ <aside><small><BookOpen/>ข้อมูลจากงานวิจัยและแนวทางการดูแล</small><p>{evidence}</p><a href={url} target="_blank" rel="noreferrer">{label}</a></aside>
  {article&&<a className="trehab-story" href={"/articles/"+slug}><img src={article.image} alt="" loading="lazy"/><div><small>TREHAB JOURNAL</small><h3>{article.title}</h3></div></a>}
  </article>
- <div><section><small>VISIT TREHAB</small><h2>{i===4?"สอบถามคิวเยี่ยมบ้าน":"นัดประเมินครั้งแรก"}</h2><p>ส่งชื่อบริการและวันที่สะดวก ทีมคลินิกจะช่วยเช็กคิวและแจ้งค่าใช้จ่ายก่อนยืนยันนัด</p>{actions}<h3><Clock/>เวลาทำการ</h3><p>จันทร์–ศุกร์ 16:45–21:00 น.<br/>เสาร์–อาทิตย์และวันหยุด 07:00–21:00 น.</p><a href="https://maps.app.goo.gl/NsX5Si1m41ZtNC5F7"><MapPin/>เปิดแผนที่คลินิกบ้านหัวฝาย</a></section></div>
+ <div><section><small>VISIT TREHAB</small><h2>{i===4?"สอบถามคิวเยี่ยมบ้าน":"นัดประเมินครั้งแรก"}</h2><p>บอกวันที่และเวลาที่สะดวก แล้วรอข้อความยืนยันคิวจากคลินิก</p>{actions}<h3><Clock/>เวลาทำการ</h3><p>จันทร์–ศุกร์ 16:45–21:00 น.<br/>เสาร์–อาทิตย์และวันหยุด 07:00–21:00 น.</p><a href="https://maps.app.goo.gl/NsX5Si1m41ZtNC5F7"><MapPin/>เปิดแผนที่คลินิกบ้านหัวฝาย</a></section></div>
  </div></main>
 }

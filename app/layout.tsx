@@ -6,7 +6,7 @@ import SitePreferences from "./site-preferences";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.trehabphysio.com"),
   title: "TREHAB Physiotherapy Clinic | คลินิกกายภาพบำบัด เชียงราย",
-  description: "คลินิกกายภาพบำบัด เชียงราย ดูแลอาการปวด การบาดเจ็บจากกีฬา และ Sports Rehabilitation ด้วยการประเมินและวางแผนฟื้นฟูเฉพาะบุคคล",
+  description: "ธรีแฮป คลินิกกายภาพบำบัดเชียงราย บ้านหัวฝาย ดูแลอาการปวดคอ บ่า ไหล่ ปวดหลัง บาดเจ็บจากกีฬา และฟื้นฟูหลังผ่าตัด มีบริการที่บ้าน นัดผ่าน LINE @trehab",
   icons: { icon: "/assets/trehab-logo-current.svg" },
   openGraph: { title:"TREHAB Physiotherapy Clinic | คลินิกกายภาพบำบัด เชียงราย", description:"ดูแลอาการปวด การบาดเจ็บจากกีฬา และ Sports Rehabilitation โดยนักกายภาพบำบัด", type:"website", locale:"th_TH", url:"/" },
 };
