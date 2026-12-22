@@ -1,4 +1,4 @@
-import {guides} from "../care"
+import {Journal} from "../journal"
 import {line} from "../../clinic"
 import styles from "../visit.module.css"
 const title="Physiotherapy for Tourists in Chiang Rai | TREHAB"
@@ -17,6 +17,6 @@ export default function Page(){
     <a href="https://maps.app.goo.gl/NsX5Si1m41ZtNC5F7">Show your driver the map pin ↗</a></div>
     <div><h3>Can I book in English?</h3><p>Send your request in English to <a href="mailto:trehab@welkub.com">trehab@welkub.com</a>. Confirm language support for your appointment.</p>
     <h3>How much time and money should I allow?</h3><p>Ask for the total fee in baht, session length and payment options. If claiming travel insurance, check documentation with your insurer and the clinic before booking.</p></div></section>
-    <section id="guides"><small>Travel journal</small><h2>Choose a guide for your trip</h2><div className={styles.reviews}>{guides.map(g=><article key={g.slug}><a href={"/articles/"+g.slug}>{g.title} →</a></article>)}</div></section>
+    <Journal/>
   </main>
 }
