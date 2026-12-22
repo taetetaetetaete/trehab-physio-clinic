@@ -47,7 +47,7 @@ const googleReviews = [
   { initials:"KT", name:"Kee Thana", rating:5, date:"ปีที่แล้ว", text:"บริการดีครับ ใส่ใจรายละเอียดของคนไข้ครับ" },
 ];
 const googleReviewsUrl = "https://maps.app.goo.gl/GCwkegB9NXeTwe667";
-const conditionGroups = ["ทั้งหมด","คอและไหล่","แขนและมือ","หลังและสะโพก","ขาและเท้า","กีฬาและการฟื้นฟู"]
+const conditionGroups = ["ทั้งหมด","คอและไหล่","แขนและมือ","หลังและสะโพก","ขาและเท้า","กีฬาและการฟื้นฟู","คุณแม่หลังคลอด"]
 const trehabConditions = [
   ["ปวดคอ บ่า ไหล่",1,"/articles/office-syndrome-warning-signs"],
   ["ปวดหลัง",3,"/articles/low-back-pain-physiotherapy"],
@@ -78,7 +78,9 @@ const trehabConditions = [
   ["ข้อเท้าแพลง",4,"/articles/acute-injury-rice-police-peace-love"],
   ["เอ็นร้อยหวายอักเสบ",4,"/articles/achilles-after-running"],
   ["กล้ามเนื้อต้นขาด้านหลังบาดเจ็บ",5,"/services/sports-rehabilitation"],
-  ["ฟื้นฟูหลังโรคหลอดเลือดสมอง (Stroke)",5,"/services/stroke-rehabilitation"]
+  ["ฟื้นฟูหลังโรคหลอดเลือดสมอง (Stroke)",5,"/services/stroke-rehabilitation"],
+  ["ฟื้นฟูร่างกายคุณแม่หลังคลอด",6,"/#contact"],
+  ["ปรึกษาเรื่องการกระตุ้นน้ำนมหลังคลอด",6,"/#contact"]
 ] as const
 const trehabSportFlow = ["Assessment", "Pain Management", "Strength & Mobility", "Movement Training", "Sport-specific Training", "Return to Sport"];
 const trehabCareSteps = ["ประเมินอาการและการเคลื่อนไหว", "วางแผนการรักษาเฉพาะบุคคล", "รักษาและฟื้นฟูสมรรถภาพ", "ประเมินผลและติดตามความก้าวหน้า"];
