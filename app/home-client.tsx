@@ -47,7 +47,39 @@ const googleReviews = [
   { initials:"KT", name:"Kee Thana", rating:5, date:"ปีที่แล้ว", text:"บริการดีครับ ใส่ใจรายละเอียดของคนไข้ครับ" },
 ];
 const googleReviewsUrl = "https://maps.app.goo.gl/GCwkegB9NXeTwe667";
-const trehabConditions = ["ปวดคอ บ่า ไหล่", "ปวดหลัง", "ปวดเข่า", "ปวดสะโพก", "รองช้ำ", "Tennis / Golfer’s Elbow", "Running Injury", "Sports Injury", "อาการหลังผ่าตัด", "Return to Sport"];
+const conditionGroups = ["ทั้งหมด","คอและไหล่","แขนและมือ","หลังและสะโพก","ขาและเท้า","กีฬาและการฟื้นฟู"]
+const trehabConditions = [
+  ["ปวดคอ บ่า ไหล่",1,"/articles/office-syndrome-warning-signs"],
+  ["ปวดหลัง",3,"/articles/low-back-pain-physiotherapy"],
+  ["ปวดเข่า",4,"/articles/knee-pain-walking-running-stairs"],
+  ["ปวดสะโพก",3,"/articles/lateral-hip-pain-when-side-lying"],
+  ["รองช้ำ",4,"/articles/plantar-heel-pain-return-to-walking-running"],
+  ["Tennis / Golfer’s Elbow",2,"/articles/tennis-elbow-vs-golfers-elbow"],
+  ["Running Injury",5,"/articles/return-to-running-after-injury"],
+  ["Sports Injury",5,"/articles/acute-injury-rice-police-peace-love"],
+  ["อาการหลังผ่าตัด",5,"/articles/what-is-physical-therapy"],
+  ["Return to Sport",5,"/articles/return-to-sport-readiness"],
+  ["ออฟฟิศซินโดรม",1,"/services/office-syndrome"],
+  ["ข้อไหล่ติด (Frozen Shoulder)",1,"/articles/frozen-shoulder-vs-shoulder-pain"],
+  ["ปวดคอร้าวลงแขน",1,"/articles/neck-pain-radiating-arm-vs-office-syndrome"],
+  ["เอ็นไหล่อักเสบ",1,"/services/manual-therapy"],
+  ["ปวดสะบักจากการนั่งทำงาน",1,"/articles/office-syndrome-warning-signs"],
+  ["นิ้วล็อก",2,"/services/manual-therapy"],
+  ["พังผืดกดทับเส้นประสาทข้อมือ",2,"/services/office-syndrome"],
+  ["เอ็นข้อมืออักเสบด้านนิ้วโป้ง",2,"/services/manual-therapy"],
+  ["หมอนรองกระดูกทับเส้นประสาท",3,"/articles/back-pain-radiating-leg-not-always-disc-herniation"],
+  ["ปวดหลังร้าวลงขา (Sciatica)",3,"/articles/back-pain-radiating-leg-not-always-disc-herniation"],
+  ["ปวดสะโพกด้านข้างเมื่อนอนตะแคง",3,"/articles/lateral-hip-pain-when-side-lying"],
+  ["ข้อเข่าเสื่อม",4,"/articles/knee-pain-walking-running-stairs"],
+  ["ปวดหน้าเข่าเวลาขึ้นบันได",4,"/articles/knee-pain-walking-running-stairs"],
+  ["ปวดเข่าด้านนอก (IT Band Syndrome)",4,"/articles/it-band-running"],
+  ["เอ็นไขว้หน้าเข่าฉีก (ACL)",4,"/services/sports-rehabilitation"],
+  ["หมอนรองเข่าฉีก",4,"/services/sports-rehabilitation"],
+  ["ข้อเท้าแพลง",4,"/articles/acute-injury-rice-police-peace-love"],
+  ["เอ็นร้อยหวายอักเสบ",4,"/articles/achilles-after-running"],
+  ["กล้ามเนื้อต้นขาด้านหลังบาดเจ็บ",5,"/services/sports-rehabilitation"],
+  ["ฟื้นฟูหลังโรคหลอดเลือดสมอง (Stroke)",5,"/services/stroke-rehabilitation"]
+] as const
 const trehabSportFlow = ["Assessment", "Pain Management", "Strength & Mobility", "Movement Training", "Sport-specific Training", "Return to Sport"];
 const trehabCareSteps = ["ประเมินอาการและการเคลื่อนไหว", "วางแผนการรักษาเฉพาะบุคคล", "รักษาและฟื้นฟูสมรรถภาพ", "ประเมินผลและติดตามความก้าวหน้า"];
 const trehabFaqs = [
@@ -107,6 +139,7 @@ function FooterVisitorCount() {
 }
 
 export default function Home() {
+  const [conditionGroup,setConditionGroup] = useState(0);
   const athleteRef = useRef<HTMLDivElement>(null);
 
   const moveAthletes = (event: PointerEvent<HTMLElement>) => {
@@ -169,7 +202,11 @@ export default function Home() {
       <div className="manual-visual"><div className="photo-frame"><Image src="/assets/manual-therapy.png" fill sizes="(max-width: 900px) 100vw, 48vw" alt="นักกายภาพบำบัดกำลังตรวจและรักษาผู้รับบริการด้วยเทคนิค Manual Therapy"/></div><div className="visual-label"><b>01</b><span>ASSESS<br/>TREAT<br/>MOVE</span></div></div>
       <div className="manual-content"><p className="section-kicker">MANUAL THERAPY</p><h2>หัตถบำบัด<br/><span>ตรวจและรักษาด้วยมือ</span></h2><p className="description">ถ้าเอื้อมหยิบของแล้วเจ็บไหล่ เราจะดูว่าคุณยกแขนได้แค่ไหน ตรวจกล้ามเนื้อและข้อต่อ แล้วเลือกวิธีรักษาด้วยมือ (Manual Therapy) และท่าฝึกที่เหมาะกับคุณ</p><div className="tags" aria-label="เทคนิคหัตถบำบัด">{techniques.map(item=><span key={item}>{item}</span>)}</div><div className="care-grid">{carePoints.map((item,index)=><article key={item}><span>{String(index+1).padStart(2,"0")}</span><p>{item}</p></article>)}</div></div>
     </section>
-    <section className="trehab-conditions" aria-labelledby="trehab-conditions-title"><div className="shell"><div className="trehab-enhance-heading"><div><p className="section-kicker">CONDITIONS WE CARE FOR</p><h2 id="trehab-conditions-title">อาการที่เราดูแล</h2></div><p>ไม่ต้องรู้ชื่อโรคก่อนมาหาเรา แค่บอกว่าเจ็บตรงไหน เริ่มเมื่อไหร่ และทำอะไรแล้วเจ็บ</p></div><div className="trehab-condition-grid">{trehabConditions.map((item,index)=><article key={item}><span>{String(index+1).padStart(2,"0")}</span><h3>{item}</h3></article>)}</div></div></section>
+    <section id="conditions" className="trehab-conditions" aria-labelledby="trehab-conditions-title"><div className="shell"><div className="trehab-enhance-heading"><div><p className="section-kicker">CONDITIONS WE CARE FOR</p><h2 id="trehab-conditions-title">อาการที่เราดูแล</h2></div><p>ไม่ต้องรู้ชื่อโรคก่อนมาหาเรา แค่บอกว่าเจ็บตรงไหน เริ่มเมื่อไหร่ และทำอะไรแล้วเจ็บ</p></div><div className="trehab-condition-tabs" role="group" aria-label="กรองอาการตามหมวด">
+      {conditionGroups.map((group,i)=><button key={group} type="button" aria-pressed={conditionGroup===i} onClick={()=>setConditionGroup(i)}>{group}</button>)}
+    </div>
+    <div className="trehab-condition-grid">{trehabConditions.map(([name,group,path],index)=>!conditionGroup||group===conditionGroup?<article key={name}><span>{String(index+1).padStart(2,"0")}</span><h3><a href={path}>{name}</a></h3></article>:null)}</div>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"ItemList",name:"อาการที่เราดูแล",numberOfItems:trehabConditions.length,itemListElement:trehabConditions.map(([name,,path],i)=>({"@type":"ListItem",position:i+1,name,url:"https://www.trehabphysio.com"+path}))})}}/></div></section>
     <section className="exercise" id="exercise-rehabilitation">
       <div className="exercise-head shell trehab-service-heading">
         <div><p className="section-kicker light">EXERCISE REHABILITATION</p><h2>โปรแกรมกายภาพบำบัด<br/><span>และฟื้นฟูสมรรถภาพ</span></h2></div>
