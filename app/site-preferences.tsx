@@ -17,6 +17,8 @@ const languages: { value: SiteLanguage; label: string; htmlLang: string }[] = [
 
 function detectLanguage(): SiteLanguage {
   if (typeof window === "undefined") return "th";
+  const local = ({"/en":"en","/zh":"zh-CN","/lo":"lo"} as const)[window.location.pathname as "/en"|"/zh"|"/lo"];
+  if(local)return local;
   const target = new URLSearchParams(window.location.search).get("_x_tr_tl");
   if (target === "en" || target === "lo" || target === "zh-CN") return target;
   return "th";
@@ -24,11 +26,10 @@ function detectLanguage(): SiteLanguage {
 
 function translatedUrl(language: SiteLanguage) {
   const current = new URL(window.location.href);
+  if (["/","/en","/lo","/zh"].includes(current.pathname)) return ({th:"/",en:"/en",lo:"/lo","zh-CN":"/zh"})[language];
   const destination = new URL(current.pathname, language === "th" ? ORIGINAL_ORIGIN : TRANSLATED_ORIGIN);
 
-  current.searchParams.forEach((value, key) => {
-    if (!key.startsWith("_x_tr_")) destination.searchParams.set(key, value);
-  });
+
 
   if (language !== "th") {
     destination.searchParams.set("_x_tr_sl", "th");
@@ -58,6 +59,18 @@ export default function SitePreferences() {
     document.documentElement.lang = htmlLanguage;
   }, []);
 
+  useEffect(()=>{
+    const source = /(^|\.)(chatgpt\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(document.referrer ? new URL(document.referrer).hostname : "") ? "ai" : "other";
+    function track(event:MouseEvent){
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if(!link) return;
+      const action = link.protocol==="tel:"?"phone":link.hostname==="line.me"?(/จอง|นัด|book/i.test(link.innerText+" "+link.getAttribute("aria-label"))?"booking_click":"line"):link.hostname==="maps.app.goo.gl"?"map":"";
+      if(action) (window as Window & {dataLayer?:unknown[]}).dataLayer?.push({event:"clinic_contact",action,source});
+    }
+    (window as Window & {dataLayer?:unknown[]}).dataLayer ??= [];
+    document.addEventListener("click",track);
+    return ()=>document.removeEventListener("click",track);
+  },[]);
   const toggleTheme = () => {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
@@ -79,7 +92,7 @@ export default function SitePreferences() {
           value={language}
           onChange={(event) => changeLanguage(event.target.value as SiteLanguage)}
           aria-label="เลือกภาษาเว็บไซต์"
-          title="แปลหน้าเว็บอัตโนมัติด้วย Google Translate"
+          title="Language · หน้าย่อยแปลด้วย Google Translate"
         >
           {languages.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
         </select>
@@ -95,7 +108,7 @@ export default function SitePreferences() {
         <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
         <b>{theme === "dark" ? "Light" : "Dark"}</b>
       </button>
-      <small>AUTO TRANSLATE</small>
+      <small>TH · EN · LO · 中文</small>
     </aside>
   );
 }

@@ -1,3 +1,4 @@
+import {stories} from "./new-stories"
 export type ArticleSection = {
   heading: string;
   paragraphs?: string[];
@@ -26,6 +27,7 @@ export type TrehabArticle = {
 };
 
 const articleLibrary: TrehabArticle[] = [
+  ...stories,
   {
     "slug": "apbc-technique-athletes-origin-benefits",
     "category": "SPORTS REHABILITATION",
@@ -1448,6 +1450,7 @@ const articleLibrary: TrehabArticle[] = [
 
 const retiredArticleSlugs = new Set(["apbc-technique-athletes-origin-benefits"]);
 const featuredArticleSlugs = [
+  ...stories.map(s=>s.slug),
   "frozen-shoulder-vs-shoulder-pain",
   "neck-pain-radiating-arm-vs-office-syndrome",
   "lateral-hip-pain-when-side-lying",

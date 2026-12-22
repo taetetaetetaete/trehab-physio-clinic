@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./directory.css";
 import SitePreferences from "./site-preferences";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: { title:"TREHAB Physiotherapy Clinic | คลินิกกายภาพบำบัด เชียงราย", description:"ดูแลอาการปวด การบาดเจ็บจากกีฬา และ Sports Rehabilitation โดยนักกายภาพบำบัด", type:"website", locale:"th_TH", url:"/" },
 };
 
-const localBusinessData = {"@context":"https://schema.org","@type":["MedicalBusiness","LocalBusiness"],name:"ธรีแฮปคลินิกกายภาพบำบัด",alternateName:"TREHAB Physiotherapy Clinic",url:"https://www.trehabphysio.com",telephone:"+66-92-939-0919",email:"trehab@welkub.com",address:{"@type":"PostalAddress",streetAddress:"บ้านหัวฝาย",addressLocality:"อำเภอเมืองเชียงราย",addressRegion:"เชียงราย",addressCountry:"TH"},hasMap:"https://maps.app.goo.gl/NsX5Si1m41ZtNC5F7",openingHoursSpecification:[{"@type":"OpeningHoursSpecification",dayOfWeek:["Monday","Tuesday","Wednesday","Thursday","Friday"],opens:"16:45",closes:"21:00"},{"@type":"OpeningHoursSpecification",dayOfWeek:["Saturday","Sunday"],opens:"07:00",closes:"21:00"}]};
+const localBusinessData = {"@context":"https://schema.org","@type":["MedicalClinic","LocalBusiness"],"@id":"https://www.trehabphysio.com/#clinic",name:"ธรีแฮปคลินิกกายภาพบำบัด",alternateName:"TREHAB Physiotherapy Clinic",url:"https://www.trehabphysio.com",telephone:"+66-92-939-0919",email:"trehab@welkub.com",address:{"@type":"PostalAddress",streetAddress:"บ้านหัวฝาย ตำบลรอบเวียง",addressLocality:"อำเภอเมืองเชียงราย",addressRegion:"เชียงราย",addressCountry:"TH"},hasMap:"https://maps.app.goo.gl/NsX5Si1m41ZtNC5F7",openingHoursSpecification:[{"@type":"OpeningHoursSpecification",dayOfWeek:["Monday","Tuesday","Wednesday","Thursday","Friday"],opens:"16:45",closes:"21:00"},{"@type":"OpeningHoursSpecification",dayOfWeek:["Saturday","Sunday"],opens:"07:00",closes:"21:00"}]};
 
 export default function RootLayout({
   children,
