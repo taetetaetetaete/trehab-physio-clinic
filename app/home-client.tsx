@@ -226,6 +226,11 @@ export default function Home() {
         <h4><a href={item.path}>{item.name}</a></h4>
       </article>)}</div>
     </section>)}
+    <aside className="trehab-assessment" aria-labelledby="trehab-assessment-title">
+      <div><h3 id="trehab-assessment-title">ไม่พบอาการของคุณในรายการ?</h3>
+      <p>จองคิวเข้ามาได้เลย นักกายภาพบำบัดจะประเมินอาการนอกเหนือจากรายการนี้ให้โดยไม่คิดค่าใช้จ่าย</p></div>
+      <a href="https://line.me/R/ti/p/@trehab" target="_blank" rel="noreferrer">จองคิวประเมินฟรีผ่าน LINE <span aria-hidden="true">↗</span></a>
+    </aside>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"ItemList",name:"อาการที่เราดูแล",numberOfItems:trehabConditions.length,itemListElement:trehabConditions.map(({name,path},i)=>({"@type":"ListItem",position:i+1,name,url:"https://www.trehabphysio.com"+path}))})}}/></div></section>
     <section className="exercise" id="exercise-rehabilitation">
       <div className="exercise-head shell trehab-service-heading">
