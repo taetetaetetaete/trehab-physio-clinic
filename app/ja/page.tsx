@@ -1,6 +1,7 @@
 import VisitorReviews from "../visitor-reviews"
 import styles from "../en/visit.module.css"
-import {langs,services,line} from "../clinic"
+import VisitorServices from "../visitor-services"
+import {langs,line} from "../clinic"
 
 const title = "チェンライの理学療法クリニック"
 const description = "タイ北部チェンライの理学療法クリニック。国家資格を持つ理学療法士が、日常生活やスポーツへの復帰に向けたリハビリをサポートします。"
@@ -30,7 +31,7 @@ export default function Page(){
       <small>サービス</small>
       <h2>どんなお悩みですか？</h2>
       <p>各サービスの詳細はタイ語です · <a href={mail}>メールで問い合わせる</a></p>
-      <div className={styles.grid}>{items.split("|").map((label,i)=><a key={label} href={"/services/"+services[[1,3,6,0,2,4,5,7][i]][0]}>{label}<span aria-hidden="true">↗</span></a>)}</div>
+      <VisitorServices items={items}/>
     </section>
     <VisitorReviews lang="ja"/>
     <section id="visit" className={styles.location}>

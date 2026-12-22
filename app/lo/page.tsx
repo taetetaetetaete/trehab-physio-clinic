@@ -1,6 +1,7 @@
 import VisitorReviews from "../visitor-reviews"
 import styles from "../en/visit.module.css"
-import {langs,services,line} from "../clinic"
+import VisitorServices from "../visitor-services"
+import {langs,line} from "../clinic"
 
 const title = "ຄລີນິກກາຍະພາບບຳບັດ ຊຽງຮາຍ"
 const description = "TREHAB ຢູ່ບ້ານຫົວຝາຍ ເມືອງຊຽງຮາຍ. ນັກກາຍະພາບບຳບັດທີ່ມີໃບອະນຸຍາດຈະປະເມີນການເຄື່ອນໄຫວ ແລະ ວາງແຜນຟື້ນຟູຕາມເປົ້າໝາຍຂອງທ່ານ."
@@ -30,7 +31,7 @@ export default function Page(){
       <small>ບໍລິການຂອງພວກເຮົາ</small>
       <h2>ຢາກໃຫ້ເຮົາຊ່ວຍດ້ານໃດ?</h2>
       <p>ລາຍລະອຽດບໍລິການ (ພາສາໄທ) · <a href={mail}>ສອບຖາມທາງອີເມວ</a></p>
-      <div className={styles.grid}>{items.split("|").map((label,i)=><a key={label} href={"/services/"+services[[1,3,6,0,2,4,5,7][i]][0]}>{label}<span aria-hidden="true">↗</span></a>)}</div>
+      <VisitorServices items={items}/>
     </section>
     <VisitorReviews lang="lo"/>
     <section id="visit" className={styles.location}>

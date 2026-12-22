@@ -1,6 +1,7 @@
 import VisitorReviews from "../visitor-reviews"
 import styles from "../en/visit.module.css"
-import {langs,services,line} from "../clinic"
+import VisitorServices from "../visitor-services"
+import {langs,line} from "../clinic"
 
 const title = "清莱物理治疗诊所"
 const description = "TREHAB 位于泰国清莱市 Ban Hua Fai。持证物理治疗师会评估您的活动能力，并根据日常生活、跑步或重返运动的目标制定康复计划。"
@@ -30,7 +31,7 @@ export default function Page(){
       <small>服务项目</small>
       <h2>您需要哪方面的帮助？</h2>
       <p>服务详情（泰语） · <a href={mail}>邮件咨询</a></p>
-      <div className={styles.grid}>{items.split("|").map((label,i)=><a key={label} href={"/services/"+services[[1,3,6,0,2,4,5,7][i]][0]}>{label}<span aria-hidden="true">↗</span></a>)}</div>
+      <VisitorServices items={items}/>
     </section>
     <VisitorReviews lang="zh"/>
     <section id="visit" className={styles.location}>

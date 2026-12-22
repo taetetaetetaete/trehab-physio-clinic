@@ -1,6 +1,7 @@
 import VisitorReviews from "../visitor-reviews"
 import styles from "./visit.module.css"
-import {langs,services,line} from "../clinic"
+import VisitorServices from "../visitor-services"
+import {langs,line} from "../clinic"
 
 const title = "Physiotherapy in Chiang Rai"
 const description = "Book a one-to-one assessment at TREHAB in Ban Hua Fai, Chiang Rai. Licensed physiotherapists help residents and visitors with pain, sports injuries and recovery."
@@ -30,7 +31,7 @@ export default function Page(){
       <small>Our services</small>
       <h2>What brings you in?</h2>
       <p>Explore our services in Thai, or <a href={mail}>ask us in English</a>.</p>
-      <div className={styles.grid}>{items.split("|").map((label,i)=><a key={label} href={"/services/"+services[[1,3,6,0,2,4,5,7][i]][0]}>{label}<span aria-hidden="true">↗</span></a>)}</div>
+      <VisitorServices items={items}/>
     </section>
     <VisitorReviews lang="en"/>
     <section id="visit" className={styles.location}>
