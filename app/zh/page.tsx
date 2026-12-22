@@ -13,8 +13,8 @@ export const metadata={title:title+" | TREHAB",description,alternates:{canonical
 export default function Page(){
   return <main lang="zh" className={styles.visit}>
     <header>
-      <a href="/"><img width="150" height="56" src="/assets/trehab-logo-current.svg" alt="TREHAB"/></a>
-      <nav aria-label="语言"><a href="/">ไทย</a><a href="/en">English</a><a href="/lo">ລາວ</a><a aria-current="page" href="/zh">中文</a><a href="/ja">日本語</a></nav>
+      <a href="/"><img width="146" height="55" src="/assets/trehab-logo-current.svg" alt="TREHAB"/></a>
+      <nav><a href="/#services">全部服务</a><a href="/articles">健康文章</a><a href="/#contact">联系我们</a></nav>
     </header>
     <section className={styles.hero}>
       <div>
