@@ -1,0 +1,50 @@
+.trehab-detail{--ink:#092f57;--copy:#395a72;--blue:#006e9d;--panel:#eaf7fc;--edge:#c8dfe9;--page:#fff;background:var(--page);color:var(--ink);line-height:1.75;font-size:1rem}
+html[data-theme=dark] .trehab-detail{--ink:#edf9ff;--copy:#bdd4e2;--blue:#6edff9;--panel:#0e293e;--edge:#27495d;--page:#061420}
+.trehab-detail a{color:var(--blue);text-underline-offset:4px}
+.trehab-detail header,.trehab-detail nav,.trehab-detail small,.trehab-book,.trehab-book a,.trehab-detail section>a,.trehab-detail section h3{display:flex;align-items:center;gap:10px}
+.trehab-detail header{justify-content:space-between;min-height:86px}
+.trehab-detail header img{display:block;object-fit:contain}
+html[data-theme=dark] .trehab-detail header img{filter:brightness(0) invert(1)}
+.trehab-detail nav{gap:24px}
+.trehab-detail nav a{font-weight:600;text-decoration:none;color:var(--ink)}
+.trehab-detail a:hover{text-decoration:underline}
+.trehab-detail a:focus-visible,.trehab-detail summary:focus-visible{outline:3px solid #1aafd6;outline-offset:4px}
+.trehab-detail small{color:var(--blue);font-size:.875rem;font-weight:700;letter-spacing:.09em}
+.trehab-detail svg{flex:none;width:20px;height:20px}
+.trehab-detail p{color:var(--copy);margin:8px 0 18px}
+.trehab-feature{background:radial-gradient(ellipse at 80% 52%,#0ebbe42b,transparent 58%),linear-gradient(125deg,var(--panel),var(--page));border-block:1px solid var(--edge)}
+.trehab-feature>.shell,.trehab-reading{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:5%;padding-block:clamp(52px,6vw,88px)}
+.trehab-feature h1{font-size:clamp(2.25rem,4vw,3.9rem);line-height:1.25;letter-spacing:-.025em;text-wrap:balance;margin:18px 0 4px;color:var(--ink)}
+.trehab-feature strong{display:block;color:var(--blue);font-size:clamp(1.2rem,1.8vw,1.65rem);line-height:1.4}
+.trehab-feature p{font-size:1.125rem;margin:24px 0 28px;max-width:32em}
+.trehab-feature figure{margin:0;position:relative;isolation:isolate}
+.trehab-feature figure:before{content:"";position:absolute;inset:6% -2% -3% 7%;background:linear-gradient(135deg,#0ce2ed,#1564ed);border-radius:22px 76px 22px 76px;z-index:-1}
+.trehab-feature figure img{display:block;width:100%;aspect-ratio:1.24;object-fit:cover;object-position:50% 35%;border-radius:22px 76px 22px 76px}
+.trehab-book{flex-wrap:wrap;gap:12px}
+.trehab-book a{justify-content:center;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:40px;border:1px solid var(--edge);color:var(--ink)}
+.trehab-book a:first-child{background:linear-gradient(115deg,#0747b7,#006e9f);color:white;border-color:transparent;box-shadow:0 8px 22px #0460ac2b}
+.trehab-team-link{display:inline-block;margin-top:20px;font-size:.9375rem}
+.trehab-reading{grid-template-columns:minmax(0,1.85fr) minmax(315px,1fr);align-items:stretch;column-gap:7%;row-gap:32px}
+.trehab-detail h2{font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.4;margin:10px 0 16px;color:inherit;text-wrap:balance}
+.trehab-detail article>h2:not(:first-of-type){margin-top:44px}
+.trehab-detail h3{font-size:1.125rem;line-height:1.55;margin:0;color:inherit}
+.trehab-phase,.trehab-story{display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--edge)}
+.trehab-phase>svg{box-sizing:content-box;padding:12px;border-radius:14px;background:var(--panel);color:var(--blue);width:25px;height:25px}
+.trehab-detail .trehab-phase p{margin:4px 0 0}
+.trehab-detail details{border-bottom:1px solid var(--edge)}
+.trehab-detail summary{cursor:pointer;padding:16px 0;font-weight:600}
+.trehab-detail summary::marker{color:var(--blue)}
+.trehab-detail aside{background:var(--panel);border-left:4px solid var(--blue);padding:24px;margin:32px 0;border-radius:0 16px 16px 0}
+.trehab-detail aside p{margin:12px 0}
+.trehab-story{align-items:center;text-decoration:none}
+.trehab-story img{width:28%;aspect-ratio:1.4;object-fit:cover;border-radius:12px}
+.trehab-story h3{margin-top:6px;color:var(--ink)}
+.trehab-reading section{position:sticky;top:196px;padding:clamp(22px,2.5vw,36px);background:linear-gradient(145deg,#063367,#075588);color:white;border-radius:24px}
+.trehab-reading section small{color:#8aeaff}
+.trehab-reading section p{color:#e1f3ff}
+.trehab-reading section .trehab-book a{width:100%;color:white;border-color:#ffffff66}
+.trehab-reading section .trehab-book a:first-child{background:#94edff;color:#053565}
+.trehab-reading section h3{border-top:1px solid #ffffff55;padding-top:22px;margin-top:24px}
+.trehab-reading section>a{color:white}
+@media(max-width:940px){.trehab-feature>.shell,.trehab-reading{grid-template-columns:1fr;gap:32px}.trehab-feature>.shell{padding-top:94px}.trehab-feature figure img{aspect-ratio:1.65}.trehab-reading section{position:static}.trehab-feature figure{width:98%}}
+@media(max-width:600px){.trehab-detail header img{width:100px}.trehab-detail nav{gap:12px;font-size:.875rem}.trehab-detail header{min-height:74px}.trehab-feature>.shell{padding-top:78px}.trehab-feature p{font-size:1rem;margin:16px 0}.trehab-book a{flex:1 0 100%}.trehab-feature figure img,.trehab-feature figure:before{border-radius:14px 42px 14px 42px}.trehab-phase,.trehab-story{gap:12px}.trehab-phase>svg{padding:8px}.trehab-detail aside{padding:18px}.trehab-detail nav a:nth-child(2){display:none}}
