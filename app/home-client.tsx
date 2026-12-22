@@ -47,41 +47,52 @@ const googleReviews = [
   { initials:"KT", name:"Kee Thana", rating:5, date:"ปีที่แล้ว", text:"บริการดีครับ ใส่ใจรายละเอียดของคนไข้ครับ" },
 ];
 const googleReviewsUrl = "https://maps.app.goo.gl/GCwkegB9NXeTwe667";
-const conditionGroups = ["ทั้งหมด","คอและไหล่","แขนและมือ","หลังและสะโพก","ขาและเท้า","กีฬาและการฟื้นฟู","คุณแม่หลังคลอด"]
-const trehabConditions = [
-  ["ปวดคอ บ่า ไหล่",1,"/articles/office-syndrome-warning-signs"],
-  ["ปวดหลัง",3,"/articles/low-back-pain-physiotherapy"],
-  ["ปวดเข่า",4,"/articles/knee-pain-walking-running-stairs"],
-  ["ปวดสะโพก",3,"/articles/lateral-hip-pain-when-side-lying"],
-  ["รองช้ำ",4,"/articles/plantar-heel-pain-return-to-walking-running"],
-  ["Tennis / Golfer’s Elbow",2,"/articles/tennis-elbow-vs-golfers-elbow"],
-  ["Running Injury",5,"/articles/return-to-running-after-injury"],
-  ["Sports Injury",5,"/articles/acute-injury-rice-police-peace-love"],
-  ["อาการหลังผ่าตัด",5,"/articles/what-is-physical-therapy"],
-  ["Return to Sport",5,"/articles/return-to-sport-readiness"],
-  ["ออฟฟิศซินโดรม",1,"/services/office-syndrome"],
-  ["ข้อไหล่ติด (Frozen Shoulder)",1,"/articles/frozen-shoulder-vs-shoulder-pain"],
-  ["ปวดคอร้าวลงแขน",1,"/articles/neck-pain-radiating-arm-vs-office-syndrome"],
-  ["เอ็นไหล่อักเสบ",1,"/services/manual-therapy"],
-  ["ปวดสะบักจากการนั่งทำงาน",1,"/articles/office-syndrome-warning-signs"],
-  ["นิ้วล็อก",2,"/services/manual-therapy"],
-  ["พังผืดกดทับเส้นประสาทข้อมือ",2,"/services/office-syndrome"],
-  ["เอ็นข้อมืออักเสบด้านนิ้วโป้ง",2,"/services/manual-therapy"],
-  ["หมอนรองกระดูกทับเส้นประสาท",3,"/articles/back-pain-radiating-leg-not-always-disc-herniation"],
-  ["ปวดหลังร้าวลงขา (Sciatica)",3,"/articles/back-pain-radiating-leg-not-always-disc-herniation"],
-  ["ปวดสะโพกด้านข้างเมื่อนอนตะแคง",3,"/articles/lateral-hip-pain-when-side-lying"],
-  ["ข้อเข่าเสื่อม",4,"/articles/knee-pain-walking-running-stairs"],
-  ["ปวดหน้าเข่าเวลาขึ้นบันได",4,"/articles/knee-pain-walking-running-stairs"],
-  ["ปวดเข่าด้านนอก (IT Band Syndrome)",4,"/articles/it-band-running"],
-  ["เอ็นไขว้หน้าเข่าฉีก (ACL)",4,"/services/sports-rehabilitation"],
-  ["หมอนรองเข่าฉีก",4,"/services/sports-rehabilitation"],
-  ["ข้อเท้าแพลง",4,"/articles/acute-injury-rice-police-peace-love"],
-  ["เอ็นร้อยหวายอักเสบ",4,"/articles/achilles-after-running"],
-  ["กล้ามเนื้อต้นขาด้านหลังบาดเจ็บ",5,"/services/sports-rehabilitation"],
-  ["ฟื้นฟูหลังโรคหลอดเลือดสมอง (Stroke)",5,"/services/stroke-rehabilitation"],
-  ["ฟื้นฟูร่างกายคุณแม่หลังคลอด",6,"/#contact"],
-  ["ปรึกษาเรื่องการกระตุ้นน้ำนมหลังคลอด",6,"/#contact"]
-] as const
+const conditionGroups = [
+  {id:"neck-shoulder", title:"คอ บ่า ไหล่", items:[
+    {"name":"ปวดคอ บ่า หรือสะบักจากการทำงาน (ออฟฟิศซินโดรม)","path":"/services/office-syndrome"},
+    {"name":"ปวดคอร้าวลงแขน","path":"/articles/neck-pain-radiating-arm-vs-office-syndrome"},
+    {"name":"ข้อไหล่ติด (Frozen Shoulder)","path":"/articles/frozen-shoulder-vs-shoulder-pain"},
+    {"name":"เอ็นไหล่อักเสบ","path":"/services/manual-therapy"}
+  ]},
+  {id:"arm-hand", title:"ข้อศอก ข้อมือ และมือ", items:[
+    {"name":"ปวดข้อศอกด้านนอกหรือด้านใน (Tennis / Golfer’s Elbow)","path":"/articles/tennis-elbow-vs-golfers-elbow"},
+    {"name":"พังผืดกดทับเส้นประสาทข้อมือ","path":"/services/office-syndrome"},
+    {"name":"เอ็นข้อมืออักเสบด้านนิ้วโป้ง","path":"/services/manual-therapy"},
+    {"name":"นิ้วล็อก","path":"/services/manual-therapy"}
+  ]},
+  {id:"back-hip", title:"หลังและสะโพก", items:[
+    {"name":"ปวดหลังส่วนล่าง","path":"/articles/low-back-pain-physiotherapy"},
+    {"name":"ปวดหลังร้าวลงขา เกี่ยวกับหมอนรองกระดูกทับเส้นประสาทไหม?","path":"/articles/back-pain-radiating-leg-not-always-disc-herniation"},
+    {"name":"ปวดสะโพกด้านข้างเมื่อนอนตะแคง","path":"/articles/lateral-hip-pain-when-side-lying"}
+  ]},
+  {id:"thigh-knee", title:"ต้นขาและเข่า", items:[
+    {"name":"กล้ามเนื้อต้นขาด้านหลังบาดเจ็บ","path":"/services/sports-rehabilitation"},
+    {"name":"ข้อเข่าเสื่อม","path":"/articles/knee-pain-walking-running-stairs"},
+    {"name":"ปวดหน้าเข่าเวลาขึ้นบันได","path":"/articles/knee-pain-walking-running-stairs"},
+    {"name":"ปวดเข่าด้านนอก (IT Band Syndrome)","path":"/articles/it-band-running"},
+    {"name":"เอ็นไขว้หน้าเข่าฉีก (ACL)","path":"/services/sports-rehabilitation"},
+    {"name":"หมอนรองเข่าฉีก","path":"/services/sports-rehabilitation"}
+  ]},
+  {id:"ankle-foot", title:"ข้อเท้าและเท้า", items:[
+    {"name":"ข้อเท้าแพลง","path":"/articles/acute-injury-rice-police-peace-love"},
+    {"name":"เอ็นร้อยหวายอักเสบ","path":"/articles/achilles-after-running"},
+    {"name":"ปวดส้นเท้าก้าวแรกตอนเช้า (รองช้ำ)","path":"/articles/plantar-heel-pain-return-to-walking-running"}
+  ]},
+  {id:"sport", title:"การบาดเจ็บและกลับไปเล่นกีฬา", items:[
+    {"name":"เพิ่งบาดเจ็บจากกีฬา ควรเริ่มดูแลอย่างไร?","path":"/articles/acute-injury-rice-police-peace-love"},
+    {"name":"กลับไปวิ่งหลังบาดเจ็บ (Return to Running)","path":"/articles/return-to-running-after-injury"},
+    {"name":"ประเมินความพร้อมก่อนกลับไปเล่นกีฬา (Return to Sport)","path":"/articles/return-to-sport-readiness"}
+  ]},
+  {id:"recovery", title:"ฟื้นฟูหลังผ่าตัดและโรคหลอดเลือดสมอง", items:[
+    {"name":"กายภาพบำบัดหลังผ่าตัด","path":"/articles/what-is-physical-therapy"},
+    {"name":"ฟื้นฟูหลังโรคหลอดเลือดสมอง (Stroke)","path":"/services/stroke-rehabilitation"}
+  ]},
+  {id:"postpartum", title:"คุณแม่หลังคลอด", items:[
+    {"name":"ฟื้นฟูร่างกายหลังคลอด","path":"/#contact"},
+    {"name":"ปรึกษาเรื่องการกระตุ้นน้ำนม","path":"/#contact"}
+  ]}
+]
+const trehabConditions = conditionGroups.flatMap(group=>group.items)
 const trehabSportFlow = ["Assessment", "Pain Management", "Strength & Mobility", "Movement Training", "Sport-specific Training", "Return to Sport"];
 const trehabCareSteps = ["ประเมินอาการและการเคลื่อนไหว", "วางแผนการรักษาเฉพาะบุคคล", "รักษาและฟื้นฟูสมรรถภาพ", "ประเมินผลและติดตามความก้าวหน้า"];
 const trehabFaqs = [
@@ -141,7 +152,7 @@ function FooterVisitorCount() {
 }
 
 export default function Home() {
-  const [conditionGroup,setConditionGroup] = useState(0);
+
   const athleteRef = useRef<HTMLDivElement>(null);
 
   const moveAthletes = (event: PointerEvent<HTMLElement>) => {
@@ -204,11 +215,18 @@ export default function Home() {
       <div className="manual-visual"><div className="photo-frame"><Image src="/assets/manual-therapy.png" fill sizes="(max-width: 900px) 100vw, 48vw" alt="นักกายภาพบำบัดกำลังตรวจและรักษาผู้รับบริการด้วยเทคนิค Manual Therapy"/></div><div className="visual-label"><b>01</b><span>ASSESS<br/>TREAT<br/>MOVE</span></div></div>
       <div className="manual-content"><p className="section-kicker">MANUAL THERAPY</p><h2>หัตถบำบัด<br/><span>ตรวจและรักษาด้วยมือ</span></h2><p className="description">ถ้าเอื้อมหยิบของแล้วเจ็บไหล่ เราจะดูว่าคุณยกแขนได้แค่ไหน ตรวจกล้ามเนื้อและข้อต่อ แล้วเลือกวิธีรักษาด้วยมือ (Manual Therapy) และท่าฝึกที่เหมาะกับคุณ</p><div className="tags" aria-label="เทคนิคหัตถบำบัด">{techniques.map(item=><span key={item}>{item}</span>)}</div><div className="care-grid">{carePoints.map((item,index)=><article key={item}><span>{String(index+1).padStart(2,"0")}</span><p>{item}</p></article>)}</div></div>
     </section>
-    <section id="conditions" className="trehab-conditions" aria-labelledby="trehab-conditions-title"><div className="shell"><div className="trehab-enhance-heading"><div><p className="section-kicker">CONDITIONS WE CARE FOR</p><h2 id="trehab-conditions-title">อาการที่เราดูแล</h2></div><p>ไม่ต้องรู้ชื่อโรคก่อนมาหาเรา แค่บอกว่าเจ็บตรงไหน เริ่มเมื่อไหร่ และทำอะไรแล้วเจ็บ</p></div><div className="trehab-condition-tabs" role="group" aria-label="กรองอาการตามหมวด">
-      {conditionGroups.map((group,i)=><button key={group} type="button" aria-pressed={conditionGroup===i} onClick={()=>setConditionGroup(i)}>{group}</button>)}
-    </div>
-    <div className="trehab-condition-grid">{trehabConditions.map(([name,group,path],index)=>!conditionGroup||group===conditionGroup?<article key={name}><span>{String(index+1).padStart(2,"0")}</span><h3><a href={path}>{name}</a></h3></article>:null)}</div>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"ItemList",name:"อาการที่เราดูแล",numberOfItems:trehabConditions.length,itemListElement:trehabConditions.map(([name,,path],i)=>({"@type":"ListItem",position:i+1,name,url:"https://www.trehabphysio.com"+path}))})}}/></div></section>
+    <section id="conditions" className="trehab-conditions" aria-labelledby="trehab-conditions-title"><div className="shell"><div className="trehab-enhance-heading"><div><p className="section-kicker">CONDITIONS WE CARE FOR</p><h2 id="trehab-conditions-title">อาการที่เราดูแล</h2></div><p>เจ็บตรงไหน หรืออยากกลับไปทำอะไร? เลือกหัวข้อเพื่ออ่านวิธีดูแลตัวเองและดูบริการกายภาพบำบัดที่ TREHAB เชียงราย</p></div>
+    <nav className="trehab-condition-tabs" aria-label="ไปยังกลุ่มอาการ">
+      {conditionGroups.map(({id,title})=><a key={id} href={"#conditions-"+id}>{title}</a>)}
+    </nav>
+    {conditionGroups.map(({id,title,items})=><section key={id} className="trehab-condition-group" id={"conditions-"+id} aria-labelledby={"title-"+id}>
+      <h3 id={"title-"+id}>{title}</h3>
+      <div className="trehab-condition-grid">{items.map(item=><article key={item.name}>
+        <span>{String(trehabConditions.indexOf(item)+1).padStart(2,"0")}</span>
+        <h4><a href={item.path}>{item.name}</a></h4>
+      </article>)}</div>
+    </section>)}
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"ItemList",name:"อาการที่เราดูแล",numberOfItems:trehabConditions.length,itemListElement:trehabConditions.map(({name,path},i)=>({"@type":"ListItem",position:i+1,name,url:"https://www.trehabphysio.com"+path}))})}}/></div></section>
     <section className="exercise" id="exercise-rehabilitation">
       <div className="exercise-head shell trehab-service-heading">
         <div><p className="section-kicker light">EXERCISE REHABILITATION</p><h2>โปรแกรมกายภาพบำบัด<br/><span>และฟื้นฟูสมรรถภาพ</span></h2></div>
