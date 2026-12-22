@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 type Theme = "light" | "dark";
-type SiteLanguage = "th" | "en" | "lo" | "zh-CN";
+type SiteLanguage = "th" | "en" | "lo" | "zh-CN" | "ja";
 
 const ORIGINAL_ORIGIN = "https://www.trehabphysio.com";
 const TRANSLATED_ORIGIN = "https://www-trehabphysio-com.translate.goog";
@@ -13,20 +13,21 @@ const languages: { value: SiteLanguage; label: string; htmlLang: string }[] = [
   { value: "en", label: "English", htmlLang: "en" },
   { value: "lo", label: "ລາວ", htmlLang: "lo" },
   { value: "zh-CN", label: "中文", htmlLang: "zh-CN" },
+  { value: "ja", label: "日本語", htmlLang: "ja" },
 ];
 
 function detectLanguage(): SiteLanguage {
   if (typeof window === "undefined") return "th";
-  const local = ({"/en":"en","/zh":"zh-CN","/lo":"lo"} as const)[window.location.pathname as "/en"|"/zh"|"/lo"];
+  const local = ({"/en":"en","/zh":"zh-CN","/lo":"lo","/ja":"ja"} as const)[window.location.pathname as "/en"|"/zh"|"/lo"|"/ja"];
   if(local)return local;
   const target = new URLSearchParams(window.location.search).get("_x_tr_tl");
-  if (target === "en" || target === "lo" || target === "zh-CN") return target;
+  if (target === "en" || target === "lo" || target === "zh-CN" || target === "ja") return target;
   return "th";
 }
 
 function translatedUrl(language: SiteLanguage) {
   const current = new URL(window.location.href);
-  if (["/","/en","/lo","/zh"].includes(current.pathname)) return ({th:"/",en:"/en",lo:"/lo","zh-CN":"/zh"})[language];
+  if (["/","/en","/lo","/zh","/ja"].includes(current.pathname)) return ({th:"/",en:"/en",lo:"/lo","zh-CN":"/zh",ja:"/ja"})[language];
   const destination = new URL(current.pathname, language === "th" ? ORIGINAL_ORIGIN : TRANSLATED_ORIGIN);
 
 
@@ -60,10 +61,10 @@ export default function SitePreferences() {
   }, []);
 
   useEffect(()=>{
-    if(!/^\/(?:$|articles(?:\/|$)|services\/|team\/|(?:en|lo|zh)\/?$)/.test(location.pathname)) return;
+    if(!/^\/(?:$|articles(?:\/|$)|services\/|team\/|(?:en|lo|zh|ja)\/?$)/.test(location.pathname)) return;
     const source = /(^|\.)(chatgpt\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(document.referrer ? new URL(document.referrer).hostname : "") ? "ai" : "other";
     function track(event:MouseEvent){
-      if(!/^\/(?:$|articles(?:\/|$)|services\/|team\/|(?:en|lo|zh)\/?$)/.test(location.pathname)) return;
+      if(!/^\/(?:$|articles(?:\/|$)|services\/|team\/|(?:en|lo|zh|ja)\/?$)/.test(location.pathname)) return;
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       if(!link) return;
       const action = link.protocol==="tel:"?"phone":link.hostname==="line.me"?(/จอง|นัด|book/i.test(link.innerText+" "+link.getAttribute("aria-label"))?"booking_click":"line"):link.hostname==="maps.app.goo.gl"?"map":"";
@@ -110,7 +111,7 @@ export default function SitePreferences() {
         <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
         <b>{theme === "dark" ? "Light" : "Dark"}</b>
       </button>
-      <small>TH · EN · LO · 中文</small>
+      <small>TH · EN · LO · 中文 · JA</small>
     </aside>
   );
 }

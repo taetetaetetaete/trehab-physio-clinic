@@ -1,3 +1,4 @@
+import VisitorReviews from "../visitor-reviews"
 import styles from "../en/visit.module.css"
 import {langs,services,line} from "../clinic"
 
@@ -13,7 +14,7 @@ export default function Page(){
   return <main lang="lo" className={styles.visit}>
     <header>
       <a href="/"><img width="150" height="56" src="/assets/trehab-logo-current.svg" alt="TREHAB"/></a>
-      <nav aria-label="ພາສາ"><a href="/">ไทย</a><a href="/en">English</a><a aria-current="page" href="/lo">ລາວ</a><a href="/zh">中文</a></nav>
+      <nav aria-label="ພາສາ"><a href="/">ไทย</a><a href="/en">English</a><a aria-current="page" href="/lo">ລາວ</a><a href="/zh">中文</a><a href="/ja">日本語</a></nav>
     </header>
     <section className={styles.hero}>
       <div>
@@ -31,6 +32,7 @@ export default function Page(){
       <p>ລາຍລະອຽດບໍລິການ (ພາສາໄທ) · <a href={mail}>ສອບຖາມທາງອີເມວ</a></p>
       <div className={styles.grid}>{items.split("|").map((label,i)=><a key={label} href={"/services/"+services[[1,3,6,0,2,4,5,7][i]][0]}>{label}<span aria-hidden="true">↗</span></a>)}</div>
     </section>
+    <VisitorReviews lang="lo"/>
     <section id="visit" className={styles.location}>
       <div>
         <small>ມາທີ່ TREHAB</small>

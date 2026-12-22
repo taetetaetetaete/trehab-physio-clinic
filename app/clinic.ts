@@ -97,4 +97,4 @@ export const refs = [["NICE · Shockwave therapy for refractory plantar fasciiti
 export const origin = "https://www.trehabphysio.com"
 export const line = "https://line.me/R/ti/p/@trehab"
 export const profiles = ["surinthorn","thanatchanok"]
-export const langs={th:"/",en:"/en",lo:"/lo","zh-CN":"/zh","x-default":"/"}
+export const langs={th:"/",en:"/en",lo:"/lo","zh-CN":"/zh",ja:"/ja","x-default":"/"}
