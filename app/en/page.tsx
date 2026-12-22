@@ -15,7 +15,7 @@ export default function Page(){
   return <main lang="en" className={styles.visit}>
     <header>
       <a href="/"><img width="146" height="55" src="/assets/trehab-logo-current.svg" alt="TREHAB"/></a>
-      <nav><a href="/#services">All services</a><a href="/articles">Articles</a><a href="/#contact">Contact</a></nav>
+      <nav><a href="#services">All services</a><a href="/en/tourists">Visitor guide</a><a href="#visit">Contact</a></nav>
     </header>
     <section className={styles.hero}>
       <div>
@@ -27,11 +27,11 @@ export default function Page(){
       </div>
       <figure><img width="780" height="520" src="/assets/manual-therapy.png" alt="Physiotherapist assessing a patient’s shoulder"/><figcaption>One-to-one care <span>For locals &amp; visitors</span></figcaption></figure>
     </section>
-    <section>
+    <section id="services">
       <small>Our services</small>
       <h2>What brings you in?</h2>
-      <p>Explore our services in Thai, or <a href={mail}>ask us in English</a>.</p>
-      <VisitorServices items={items}/>
+      <p>Explore our services, or <a href={mail}>ask us in English</a>.</p>
+      <VisitorServices english items={items}/>
     </section>
     <VisitorReviews lang="en"/>
     <section id="visit" className={styles.location}>
@@ -39,7 +39,7 @@ export default function Page(){
         <small>Visit TREHAB</small>
         <h2>Plan your first visit</h2>
         <p>Send your preferred date and time. Ask us to confirm the fee and session length before you book. Wear comfortable clothes and bring any relevant reports.</p>
-        <a href="/articles/chiang-rai-visitor-guide">Read the visitor guide →</a>
+        <a href="/en/tourists">Read the visitor guide →</a>
         <dl><dt>Monday – Friday</dt><dd>16:45 – 21:00</dd><dt>Weekends &amp; holidays</dt><dd>07:00 – 21:00</dd></dl>
         <div className={styles.actions}><a href={line}>Book via LINE ↗</a><a href="tel:+66929390919">+66 92 939 0919</a></div>
         <a href={mail}>{email}</a>

@@ -54,23 +54,36 @@ export default function SitePreferences() {
     setTheme(preferredTheme);
     document.documentElement.dataset.theme = preferredTheme;
 
-    const currentLanguage = detectLanguage();
+    const currentLanguage = location.pathname.startsWith("/en/") || document.querySelector('main[lang="en"]') ? "en" : detectLanguage();
     setLanguage(currentLanguage);
     const htmlLanguage = languages.find((item) => item.value === currentLanguage)?.htmlLang ?? "th";
     document.documentElement.lang = htmlLanguage;
   }, []);
 
   useEffect(()=>{
-    if(!/^\/(?:$|articles(?:\/|$)|services\/|team\/|(?:en|lo|zh|ja)\/?$)/.test(location.pathname)) return;
-    const source = /(^|\.)(chatgpt\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(document.referrer ? new URL(document.referrer).hostname : "") ? "ai" : "other";
-    function track(event:MouseEvent){
-      if(!/^\/(?:$|articles(?:\/|$)|services\/|team\/|(?:en|lo|zh|ja)\/?$)/.test(location.pathname)) return;
-      const link = event.target instanceof Element ? event.target.closest("a") : null;
-      if(!link) return;
-      const action = link.protocol==="tel:"?"phone":link.hostname==="line.me"?(/จอง|นัด|book/i.test(link.innerText+" "+link.getAttribute("aria-label"))?"booking_click":"line"):link.hostname==="maps.app.goo.gl"?"map":"";
-      if(action) (window as Window & {dataLayer?:unknown[]}).dataLayer?.push({event:"clinic_contact",action,source});
+    const allowed=()=>/^\/(?:$|articles(?:\/|$)|services\/|team\/|en(?:\/|$)|(?:lo|zh|ja)\/?$)/.test(location.pathname)
+    if(!allowed())return
+    const ref=document.referrer?new URL(document.referrer).hostname:""
+    const tag=new URLSearchParams(location.search).get("utm_source")?.toLowerCase()
+    const source=tag==="google_maps"||ref==="maps.google.com"?"maps":
+      tag==="chatgpt.com"||/(^|\.)chatgpt\.com$/.test(ref)?"chatgpt":
+      /(^|\.)perplexity\.ai$/.test(ref)?"perplexity":
+      ref==="gemini.google.com"?"gemini":ref==="copilot.microsoft.com"?"copilot":
+      /^(www\.)?google\.[a-z.]+$/.test(ref)?"google":ref===location.hostname?"internal":"other"
+    const w=window as Window & {dataLayer?:unknown[]}
+    w.dataLayer ??= []
+    function record(action:string){
+      if(!allowed()||navigator.doNotTrack==="1")return
+      w.dataLayer?.push({event:action==="view"?"clinic_view":"clinic_contact",action,source})
+      fetch("/api/clinic-stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,source}),keepalive:true,referrerPolicy:"no-referrer",credentials:"omit"}).catch(()=>{})
     }
-    (window as Window & {dataLayer?:unknown[]}).dataLayer ??= [];
+    record("view")
+    function track(event:MouseEvent){
+      const link=event.target instanceof Element?event.target.closest("a"):null
+      if(!link)return
+      const action=link.protocol==="mailto:"?"email":link.protocol==="tel:"?"phone":link.hostname==="line.me"?(/จอง|นัด|book|availability|预约|予約|ນັດ/i.test(link.innerText)?"booking_click":"line"):link.hostname==="maps.app.goo.gl"?"map":""
+      if(action)record(action)
+    }
     document.addEventListener("click",track);
     return ()=>document.removeEventListener("click",track);
   },[]);

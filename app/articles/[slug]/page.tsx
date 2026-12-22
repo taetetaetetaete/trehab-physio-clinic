@@ -1,3 +1,4 @@
+import {guides} from "../../en/care"
 import {services,line} from "../../clinic"
 
 import type { Metadata } from "next";
@@ -158,9 +159,9 @@ export default async function ArticlePage({ params }: PageProps) {
   };
   if(article.readingTime.includes("min read")) return <main lang="en" className="shell trehab-directory">
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
-  <header><a href="/en">TREHAB Chiang Rai</a><a href="/articles">Journal</a></header><h1>{article.title}</h1><p>{article.excerpt}</p><img src={article.image} width="760" height="350" alt={article.imageAlt}/>
+  <header><a href="/en">TREHAB Chiang Rai</a><a href="/en/tourists#guides">All travel guides</a></header><h1>{article.title}</h1><p>{article.excerpt}</p><img src={article.image} width="760" height="350" alt={article.imageAlt}/>
   {article.sections.map(s=><section key={s.heading}><h2>{s.heading}</h2>{s.paragraphs?.map(p=><p key={p}>{p}</p>)}</section>)}
-  {article.sources?.map(s=><p key={s.url}><a href={s.url}>{s.label}</a></p>)}<p>General information only. Please seek individual advice.</p><footer><a href={line}>Book on LINE</a><a href="tel:+66929390919">+66 92 939 0919</a><a href="https://maps.app.goo.gl/NsX5Si1m41ZtNC5F7">Directions</a></footer></main>
+  {article.sources?.map(s=><p key={s.url}><a href={s.url}>{s.label}</a></p>)}<p><a href={"/en/services/"+(guides.find(g=>g.slug===slug)?.service??service[0])}>Explore related physiotherapy services in Chiang Rai →</a></p><p>General information only. Please seek individual advice.</p><footer><a href="mailto:trehab@welkub.com">Email the clinic</a><a href={line}>Book on LINE</a><a href="tel:+66929390919">+66 92 939 0919</a><a href="https://maps.app.goo.gl/NsX5Si1m41ZtNC5F7">Directions</a></footer></main>
   return <main className="trehab-article-detail" id="top">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}/>
     {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}/>} 
