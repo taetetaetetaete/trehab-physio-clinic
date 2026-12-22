@@ -60,8 +60,10 @@ export default function SitePreferences() {
   }, []);
 
   useEffect(()=>{
+    if(!/^\/(?:$|articles(?:\/|$)|services\/|team\/|(?:en|lo|zh)\/?$)/.test(location.pathname)) return;
     const source = /(^|\.)(chatgpt\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(document.referrer ? new URL(document.referrer).hostname : "") ? "ai" : "other";
     function track(event:MouseEvent){
+      if(!/^\/(?:$|articles(?:\/|$)|services\/|team\/|(?:en|lo|zh)\/?$)/.test(location.pathname)) return;
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       if(!link) return;
       const action = link.protocol==="tel:"?"phone":link.hostname==="line.me"?(/จอง|นัด|book/i.test(link.innerText+" "+link.getAttribute("aria-label"))?"booking_click":"line"):link.hostname==="maps.app.goo.gl"?"map":"";

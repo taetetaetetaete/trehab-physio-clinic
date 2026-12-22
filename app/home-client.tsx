@@ -144,7 +144,7 @@ export default function Home() {
       </div>
       <div className="exercise-media shell">
         <div className="exercise-photo"><Image src="/assets/exercise-rehabilitation.png" fill sizes="(max-width: 900px) 100vw, 60vw" alt="นักกายภาพบำบัดแนะนำการฝึก Exercise Rehabilitation"/><div className="training-strip">{trainingTypes.map((item,index)=><span key={item}><b>0{index+1}</b>{item}</span>)}</div></div>
-        <div className="program-grid trehab-service-grid">{exercisePrograms.map((item,index)=><article className="trehab-service-card" key={item.title}><span>{String(index+1).padStart(2,"0")}</span><h3><a style={{color:"inherit",textDecoration:"none"}} href={"/services/"+services[[1,6,2,5,3,1,1,3,5,5][index]][0]}>{item.title}</a></h3><small className="trehab-service-subtitle">{item.subtitle}</small><p className="trehab-service-description">{item.description}</p><i aria-hidden="true">↗</i></article>)}</div>
+        <div className="program-grid trehab-service-grid">{exercisePrograms.map((item,index)=><article className="trehab-service-card" key={item.title}><span>{String(index+1).padStart(2,"0")}</span><h3><a style={{color:"inherit",textDecoration:"none"}} href={index===1||index===3?"#contact":"/services/"+services[[1,6,2,5,3,1,1,3,5,5][index]][0]}>{item.title}</a></h3><small className="trehab-service-subtitle">{item.subtitle}</small><p className="trehab-service-description">{item.description}</p><i aria-hidden="true">↗</i></article>)}</div>
       </div>
       <div className="exercise-action shell"><a href="https://line.me/R/ti/p/@trehab" target="_blank" rel="noreferrer">ประเมินก่อนเริ่มโปรแกรม <span aria-hidden="true">→</span></a></div>
     </section>
