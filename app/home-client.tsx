@@ -1,9 +1,22 @@
 "use client";
+import { Activity, Dumbbell, Monitor, Footprints, House, Brain, Hand, Droplets } from "lucide-react";
+import "./service-menu.css";
 import {therapists,services,profiles} from "./clinic";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+
+const serviceMenu = [
+  [Activity,"ช็อคเวฟบำบัด","Shockwave Therapy"],
+  [Dumbbell,"กายภาพบำบัดนักกีฬา","Sports Rehabilitation"],
+  [Monitor,"ออฟฟิศซินโดรม","Office Syndrome"],
+  [Footprints,"กายภาพบำบัดนักวิ่ง","Running Rehabilitation"],
+  [House,"กายภาพบำบัดที่บ้าน","Home Physiotherapy"],
+  [Brain,"ฟื้นฟูโรคหลอดเลือดสมองและ IMC","Stroke & Intermediate Care"],
+  [Hand,"หัตถบำบัด","Manual Therapy"],
+  [Droplets,"นวดระบายน้ำเหลือง","Lymphatic Drainage"],
+] as const;
 
 const strengths = ["Manual Therapy", "Therapeutic Exercise", "Sports Rehabilitation", "Shockwave Therapy", "กายภาพบำบัดที่บ้าน", "เครื่องมือกายภาพบำบัดมาตรฐาน"];
 const techniques = ["Joint Mobilization", "Soft Tissue Technique", "Myofascial Release", "Trigger Point Technique", "Stretching", "Movement Correction"];
@@ -131,7 +144,27 @@ export default function Home() {
       <div ref={athleteRef} className="hero-athletes trehab-athlete-parallax" aria-label="นักวิ่งและนักแบดมินตันกลับไปเล่นกีฬาอย่างมั่นใจ"><Image src="/assets/hero-return-to-sport-v2.png" fill sizes="(max-width: 900px) 92vw, 48vw" alt="นักวิ่งชายและนักแบดมินตันหญิง เห็นใบหน้าชัดเจนและกำลังกลับไปเล่นกีฬาอย่างมั่นใจ" priority unoptimized/></div>
     </section>
     <section className="strength-bar" aria-label="จุดเด่นของคลินิก"><div className="strength-track">{[...strengths,...strengths].map((item,index)=><span key={`${item}-${index}`}><b>{String(index%6+1).padStart(2,"0")}</b>{item}</span>)}</div></section>
-    <section className="shell trehab-directory"><p className="section-kicker">TREHAB · CHIANG RAI</p><h2>คลินิกกายภาพบำบัด เชียงราย</h2><p>ธรีแฮปคลินิกกายภาพบำบัด บ้านหัวฝาย ต.รอบเวียง อ.เมืองเชียงราย ให้บริการที่คลินิกและที่บ้าน โดยนักกายภาพบำบัดที่มีใบอนุญาต เลือกบริการเพื่อดูขั้นตอนและสิ่งที่ควรเตรียมก่อนนัด</p><div>{services.map(([slug,name])=><a key={slug} href={"/services/"+slug}>{name}</a>)}</div></section>
+    <section className="trehab-menu" id="services" aria-labelledby="trehab-menu-title">
+      <div className="shell">
+        <div className="trehab-menu-intro">
+          <div><p lang="en">TREHAB · CHIANG RAI</p>
+          <h2 id="trehab-menu-title">คลินิกกายภาพบำบัด <span>เชียงราย</span></h2></div>
+          <p>ทีมนักกายภาพบำบัดที่มีใบอนุญาตให้บริการที่คลินิกบ้านหัวฝาย ต.รอบเวียง และที่บ้าน เลือกบริการเพื่อดูขั้นตอนและวิธีเตรียมตัวก่อนนัด</p>
+        </div>
+        <div className="trehab-menu-grid">
+          {services.map(([slug,name],i)=>{
+            const [Icon,thai,english]=serviceMenu[i];
+            return <a key={slug} href={"/services/"+slug} title={name}>
+              <Icon size={32} strokeWidth={1.7} aria-hidden="true"/>
+              <svg className="trehab-ripple" aria-hidden="true" viewBox="0 0 150 94" fill="none">
+                {Array.from({length:10},(_,j)=><path key={j} d={`M 0 ${12+j*6} C 72 ${-30+j*7} 66 ${116-j*6} 160 ${40-j*6}`}/>)}
+              </svg>
+              <div><h3>{thai}</h3><span lang="en">{english}</span></div>
+            </a>
+          })}
+        </div>
+      </div>
+    </section>
     <section className="manual shell" id="manual-therapy">
       <div className="manual-visual"><div className="photo-frame"><Image src="/assets/manual-therapy.png" fill sizes="(max-width: 900px) 100vw, 48vw" alt="นักกายภาพบำบัดกำลังตรวจและรักษาผู้รับบริการด้วยเทคนิค Manual Therapy"/></div><div className="visual-label"><b>01</b><span>ASSESS<br/>TREAT<br/>MOVE</span></div></div>
       <div className="manual-content"><p className="section-kicker">MANUAL THERAPY</p><h2>หัตถบำบัด<br/><span>หัวใจสำคัญของการรักษา</span></h2><p className="description">Manual Therapy หรือหัตถบำบัด เป็นการตรวจประเมินและรักษาด้วยมือของนักกายภาพบำบัด โดยเลือกใช้เทคนิคให้เหมาะสมกับอาการ ข้อจำกัดในการเคลื่อนไหว และเป้าหมายของผู้รับบริการแต่ละราย</p><div className="tags" aria-label="เทคนิคหัตถบำบัด">{techniques.map(item=><span key={item}>{item}</span>)}</div><div className="care-grid">{carePoints.map((item,index)=><article key={item}><span>{String(index+1).padStart(2,"0")}</span><p>{item}</p></article>)}</div></div>
