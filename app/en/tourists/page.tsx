@@ -1,4 +1,5 @@
 import {Journal} from "../journal"
+import trip from "./longevity/trip.module.css"
 import {line} from "../../clinic"
 import styles from "../visit.module.css"
 const title="Physiotherapy for Tourists in Chiang Rai | TREHAB"
@@ -17,6 +18,11 @@ export default function Page(){
     <a href="https://maps.app.goo.gl/NsX5Si1m41ZtNC5F7">Show your driver the map pin ↗</a></div>
     <div><h3>Can I book in English?</h3><p>Send your request in English to <a href="mailto:trehab@welkub.com">trehab@welkub.com</a>. Confirm language support for your appointment.</p>
     <h3>How much time and money should I allow?</h3><p>Ask for the total fee in baht, session length and payment options. If claiming travel insurance, check documentation with your insurer and the clinic before booking.</p></div></section>
+    <a className={trip.feature} href="/en/tourists/longevity">
+      <span>CHIANG RAI  /  FIELD GUIDE 01</span>
+      <strong>Longevity Physio Trip</strong>
+      <span>One, two or three days · Build your itinerary ↗</span>
+    </a>
     <Journal/>
   </main>
 }

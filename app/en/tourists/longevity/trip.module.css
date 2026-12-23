@@ -1,0 +1,22 @@
+.feature.feature,.hero{display:flex;flex-direction:column;align-items:flex-start;gap:16px;background:radial-gradient(circle at 88% 26%,#ffe2ae 0 6%,transparent 6.2%),linear-gradient(120deg,#052341 20%,#096a81 77%,#43bfb3);padding:clamp(24px,5vw,68px);color:white;border-radius:28px;overflow:hidden;position:relative;text-decoration:none}
+.feature.feature{margin-top:60px;padding-right:22%}
+.feature strong{font-size:clamp(28px,4vw,54px);line-height:1.1;letter-spacing:-.035em}
+.feature span:first-child,.hero.hero small{color:#9afafa;letter-spacing:.14em;font-size:13px}
+.hero.hero{padding-bottom:150px}
+.hero.hero h1{color:white;max-width:78%;font-size:clamp(35px,5vw,68px);margin:0}
+.hero em{font-family:Georgia,serif;color:#ffdfa4}
+.hero.hero p{color:#eefaff;max-width:min(75%,620px);margin:0}
+.hero.hero a{border-radius:40px;background:#abfff0;color:#04294a;text-decoration:none;padding:13px 22px}
+.hero svg{position:absolute;bottom:-1px;left:0;width:100%;height:130px}
+.plan{margin-top:64px;scroll-margin-top:110px}
+.controls,.controls label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls button{font:inherit;font-weight:600;background:transparent;border:1px solid #649ab9;color:var(--ink);padding:10px 18px;border-radius:32px;cursor:pointer}
+.controls button[aria-pressed=true]{background:#74ebfa;color:#092b40}
+.controls label{cursor:pointer;min-height:44px}
+.controls input{width:19px;height:19px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:24px 0}
+.days article{background:var(--panel);border-radius:20px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;border-top:4px solid #18abb9}
+.days h3{font-size:24px;line-height:1.25;margin:14px 0 0;color:var(--ink)}
+.days a{margin-top:auto;padding-top:16px}
+.photo{display:block;width:100%;height:auto;border-radius:18px}
+@media(max-width:600px){.hero.hero{padding-bottom:90px}.hero svg{height:68px}.hero.hero p{max-width:100%}.hero.hero h1{font-size:9vw}.controls button{padding:9px 14px}.hero.hero,.feature.feature{background:linear-gradient(135deg,#052341,#06677b)}}
