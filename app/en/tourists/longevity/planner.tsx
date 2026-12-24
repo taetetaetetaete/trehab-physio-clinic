@@ -22,6 +22,11 @@ export default function Planner(){
   const [index,setIndex]=useState(0)
   const [easy,setEasy]=useState(false)
   const route=routes[day]
+  const focus=[
+    ["Walking endurance","At the clock tower, choose a comfortable distance to your next seat. At dinner, think back: was it walking or standing in line that made you want a break?"],
+    ["Strength & balance","Notice how you manage steps and getting up from a café chair. Use your usual support. If either task feels difficult, ask a physio to look at that movement with you."],
+    ["A routine to take home","Choose one activity you want to keep doing after the trip. At your appointment, ask for a practical exercise you can repeat at home. If you already manage lymphoedema, bring your care plan."]
+  ][day]
   const stop=route.stops[index]
   const places=route.stops.map(x=>encodeURIComponent(x.query+", Chiang Rai, Thailand"))
   const directions="https://www.google.com/maps/dir/?api=1&origin="+places[0]+"&destination="+places[1]
@@ -38,6 +43,7 @@ export default function Planner(){
         <b>{i?"B":"A"}</b><img width="70" height="60" alt="" src={p.pic<0?"/assets/manual-therapy.png":"/assets/chiangrai-city-"+p.pic+".jpg"}/><span><small>{p.time}</small>{p.name}</span>
       </button>)}
       <p aria-live="polite">{easy?stop.easy:stop.tip}</p>
+      <div className={s.focus} aria-live="polite"><small>Physio focus · Day {day+1}</small><strong>{focus[0]}</strong><p>{focus[1]}</p></div>
       {stop.pic<0&&<a href="#book">Check clinic hours &amp; book ↓</a>}
       <a className={s.go} href={directions} target="_blank" rel="noreferrer">Get directions · A → B ↗</a></div>
       <div className={s.pin}>

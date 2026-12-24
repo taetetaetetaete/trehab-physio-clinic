@@ -73,3 +73,14 @@
 .tabs button{font-size:14px;padding:10px;line-height:1.4}
 .rail img{width:54px;height:54px}.rail button{gap:8px}
 }
+.intro p{max-width:76ch}
+.focus{border-left:3px solid #12aab6;padding:4px 0 4px 16px}
+.focus strong{display:block;font-size:19px;margin-block:6px}
+.focus.focus p{font-size:16px}
+.mld{display:grid;grid-template-columns: .9fr 1.1fr;gap:24px 5%;align-items:center;padding:clamp(22px,4vw,52px);background:var(--panel);border-radius:26px;scroll-margin-top:100px;margin-bottom:32px}
+.mld img{display:block;width:100%;height:auto;object-fit:cover;border-radius:18px 54px 18px 18px}
+.mld h3{color:var(--ink);margin:20px 0 4px}
+.mld aside,.mld>div:last-child{grid-column:1/-1;margin:0}
+.mld aside{border-left:4px solid #dd9d39;background:#eab65f19;padding:18px;line-height:1.7}
+.mld aside strong{display:block}
+@media(max-width:840px){.mld{grid-template-columns:100%}.mld img{max-height:330px}}
