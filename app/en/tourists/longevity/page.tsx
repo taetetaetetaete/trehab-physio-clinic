@@ -3,30 +3,50 @@ import v from "../../visit.module.css"
 import s from "./trip.module.css"
 import Planner from "./planner"
 
-const title="Chiang Rai Longevity Physio Trip | TREHAB Travel Guide"
-const description="Plan one to three days in Chiang Rai with a relaxed temple visit, tea country, time to rest and an optional physiotherapy appointment in Ban Hua Fai."
+const title="Chiang Rai City Guide: See, Eat & Unwind | TREHAB"
+const description="Plan one to three days in Chiang Rai with the White Temple, night market food, tea country, time to rest and an optional physiotherapy appointment in Ban Hua Fai."
 const url="/en/tourists/longevity"
-export const metadata={title,description,alternates:{canonical:url},openGraph:{title,description,url,locale:"en_US",images:["/assets/trehab-clinic-atmosphere.png"]}}
+export const metadata={title,description,alternates:{canonical:url},openGraph:{title,description,url,locale:"en_US",images:["/assets/chiangrai-city-0.jpg"]}}
+
+const stops = [
+  ["Wat Rong Khun","The White Temple","Go early and take a moment by the water. Look for the tiny mirrored details in the white facade before moving on."],
+  ["Chiang Rai Clock Tower","Golden hour in town","Pick a spot on the pavement near the golden clock tower. Watch the colour of the metal change as the light fades."],
+  ["Chiang Rai Night Bazaar","Dinner at the Night Bazaar","Near Bus Terminal 1, browse the food stalls before deciding. Share a few small plates and leave time to linger at the tables."],
+  ["Singha Park Chiang Rai","An afternoon in tea country","Look for the golden lion, then choose one viewpoint. Ask at the visitor centre about transport if you’d rather keep the walk short."],
+  ["Khao soi","A bowl of khao soi","Try the soft noodles first, then stir in the crispy ones. Add lime and pickled greens a little at a time. Photo: a serving in Bangkok."],
+  ["Wat Rong Suea Ten","A quieter moment at the Blue Temple","Leave your camera in your bag for a minute and take in the deep blues and gold. Choose a quiet spot without blocking worshippers."]
+]
+const credits=["https://commons.wikimedia.org/wiki/File%3AWat_Rong_Khun_%2849713265668%29.jpg","https://commons.wikimedia.org/wiki/File%3AChiang_Rai_Clock_Tower.JPG","https://commons.wikimedia.org/wiki/File%3AChiang_Rai_night_market.JPG","https://commons.wikimedia.org/wiki/File%3ASingha_Park_Chiang_Rai.jpg","https://commons.wikimedia.org/wiki/File%3AKhao_soi_-_Bangkok_-_2017-05-07_%28001%29.jpg","https://commons.wikimedia.org/wiki/File%3AChiang_Rai%2C_Thailand_%2849725225437%29.jpg"]
+function Place({id}:{id:number}){
+  const [place,title,copy]=stops[id]
+  return <article>
+    <img src={"/assets/chiangrai-city-"+id+".jpg"} width="800" height="540" alt={place} loading="lazy"/>
+    <div><small>{place}</small><h3>{title}</h3><p>{copy}</p>
+    <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place+", Chiang Rai, Thailand")}>{id===4?"Find khao soi nearby":"Open in Google Maps"} ↗</a></div>
+  </article>
+}
 
 export default function Page(){
   return <main lang="en" className={v.visit}>
     <header><a href="/en"><img src="/assets/trehab-logo-current.svg" alt="TREHAB" width="146" height="55"/></a><nav><a href="/en/tourists#guides">Travel journal</a><a href="#plan">Itinerary</a><a href="#book">Book a visit</a></nav></header>
-    <div className={s.hero}>
-      <small>Northern Thailand　 /　 01–03 days</small>
-      <h1>Chiang Rai<br/><em>Longevity</em> Physio Trip</h1>
-      <p>What would you like to keep doing on every trip? Climbing temple steps, exploring on foot, or simply carrying your own bag? Start with that goal and leave room to rest.</p>
-      <a href="#plan">Choose your pace ↓</a>
-      <svg viewBox="0 0 1000 145" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#0b747f" d="M0 80L90 44 160 69 270 40 390 95 480 78 520 92 740 28 808 42 924 6 1000 37V145H0Z"/>
-        <path fill="#063455" d="M0 64L160 104 230 84 355 118 540 102 620 118 790 56 890 91 1000 49V145H0Z"/>
-        <path fill="none" stroke="#8ff8ef" strokeWidth="2" strokeDasharray="6 6" d="M80 110Q160 48 330 98T667 81T930 60"/>
-        {[ [80,110],[330,98],[667,81],[930,60] ].map(([x,y])=><circle key={x} cx={x} cy={y} r="6" fill="#fff"/>)}
-      </svg>
+    <div className={s.city}>
+      <img src="/assets/chiangrai-city-0.jpg" alt="Wat Rong Khun, Chiang Rai" fetchPriority="high" width="960" height="640"/>
+      <div><small>THE TREHAB CITY GUIDE　 /　 THAILAND</small>
+      <h1>Chiang Rai<br/><em>at your pace.</em></h1>
+      <p>Mirror-white temples, a bowl of curry noodles and a slow afternoon in tea country. Pick a stop or plan three days.</p>
+      <a href="#explore">Explore the city ↓</a></div>
     </div>
+    <nav className={s.shortcuts} aria-label="City guide"><a href="#explore">01　See</a><a href="#eat">02　Eat</a><a href="#rest">03　Unwind</a><a href="#book">04　TREHAB</a></nav>
+    {[
+      {id:"explore",label:"01 / Explore",name:"White by day, gold at dusk",pair:[0,1]},
+      {id:"eat",label:"02 / Eat local",name:"From noodle shops to night stalls",pair:[4,2]},
+      {id:"rest",label:"03 / Unwind",name:"Leave an afternoon open",pair:[3,5]}
+    ].map(g=><section key={g.id} id={g.id} className={s.chapter}><small>{g.label}</small><h2>{g.name}</h2>
+      <div className={s.places}>{g.pair.map(id=><Place key={id} id={id}/>)}</div></section>)}
     <Planner/>
     <section className={v.location} id="book"><div>
-      <small>Optional stop · Ban Hua Fai</small><h2>Make one goal the focus of your visit</h2>
-      <p>Tell your physiotherapist which part of the day feels difficult. Ask to practise a movement you can repeat at home and discuss how to adapt it to your routine.</p>
+      <small>04 / TREHAB Physiotherapy Clinic · Ban Hua Fai</small><h2>Is pain changing your plans?</h2>
+      <p>If your heel hurts on a market walk or stairs bother your knee, tell us what you want to do next. A licensed physiotherapist can assess your movement and help you plan the rest of your trip.</p>
       <p>Mon–Fri 16:45–21:00<br/>Weekends &amp; holidays 07:00–21:00 · Thailand time</p>
       <div className={v.actions}><a href={line}>Check availability on LINE ↗</a><a href="/en#visit">Clinic map</a></div>
       <a href="mailto:trehab@welkub.com">trehab@welkub.com</a>
@@ -36,5 +56,9 @@ export default function Page(){
       <p><a href="https://www.tourismthailand.org/attraction/singha-park-chiangrai">Tourism Authority of Thailand · Singha Park ↗</a></p>
       <p><a href="/articles/heel-pain-walking-chiang-rai">Heel pain after walking →</a>　 <a href="/en/tourists#guides">All travel guides →</a></p>
     </section>
+    <details className={s.credits}><summary>Photography &amp; credits</summary>
+      {credits.map((url,i)=><p key={url}><a href={url}>{stops[i][0]}</a> · {["Nina R","Roundtheworld","© BrokenSphere / Wikimedia Commons","Spaway","Iudexvivorum","Nina R"][i]} · {i===0||i===5?<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>:i===2?<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>:i===1?"Public domain":"CC0"}</p>)}
+      <p>Wikimedia Commons photographs resized and cropped for display.</p>
+    </details>
   </main>
 }

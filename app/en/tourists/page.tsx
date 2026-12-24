@@ -20,8 +20,8 @@ export default function Page(){
     <h3>How much time and money should I allow?</h3><p>Ask for the total fee in baht, session length and payment options. If claiming travel insurance, check documentation with your insurer and the clinic before booking.</p></div></section>
     <a className={trip.feature} href="/en/tourists/longevity">
       <span>CHIANG RAI  /  FIELD GUIDE 01</span>
-      <strong>Longevity Physio Trip</strong>
-      <span>One, two or three days · Build your itinerary ↗</span>
+      <strong>Chiang Rai City Guide</strong>
+      <span>See, eat &amp; unwind · Plan 1–3 days ↗</span>
     </a>
     <Journal/>
   </main>
