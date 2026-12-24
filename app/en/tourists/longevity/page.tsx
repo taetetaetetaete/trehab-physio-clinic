@@ -4,7 +4,7 @@ import s from "./trip.module.css"
 import Planner from "./planner"
 
 const title="Chiang Rai City Guide: See, Eat & Unwind | TREHAB"
-const description="Plan one to three days in Chiang Rai with the White Temple, night market food, tea country, time to rest and an optional physiotherapy appointment in Ban Hua Fai."
+const description="Explore an interactive map and plan one to three days in Chiang Rai with the White Temple, night market food, tea country, time to rest and an optional physiotherapy appointment in Ban Hua Fai."
 const url="/en/tourists/longevity"
 export const metadata={title,description,alternates:{canonical:url},openGraph:{title,description,url,locale:"en_US",images:["/assets/chiangrai-city-0.jpg"]}}
 
@@ -34,8 +34,9 @@ export default function Page(){
       <div><small>THE TREHAB CITY GUIDE　 /　 THAILAND</small>
       <h1>Chiang Rai<br/><em>at your pace.</em></h1>
       <p>Mirror-white temples, a bowl of curry noodles and a slow afternoon in tea country. Pick a stop or plan three days.</p>
-      <a href="#explore">Explore the city ↓</a></div>
+      <a href="#plan">Map my trip ↓</a></div>
     </div>
+    <Planner/>
     <nav className={s.shortcuts} aria-label="City guide"><a href="#explore">01　See</a><a href="#eat">02　Eat</a><a href="#rest">03　Unwind</a><a href="#book">04　TREHAB</a></nav>
     {[
       {id:"explore",label:"01 / Explore",name:"White by day, gold at dusk",pair:[0,1]},
@@ -43,7 +44,6 @@ export default function Page(){
       {id:"rest",label:"03 / Unwind",name:"Leave an afternoon open",pair:[3,5]}
     ].map(g=><section key={g.id} id={g.id} className={s.chapter}><small>{g.label}</small><h2>{g.name}</h2>
       <div className={s.places}>{g.pair.map(id=><Place key={id} id={id}/>)}</div></section>)}
-    <Planner/>
     <section className={v.location} id="book"><div>
       <small>04 / TREHAB Physiotherapy Clinic · Ban Hua Fai</small><h2>Is pain changing your plans?</h2>
       <p>If your heel hurts on a market walk or stairs bother your knee, tell us what you want to do next. A licensed physiotherapist can assess your movement and help you plan the rest of your trip.</p>
