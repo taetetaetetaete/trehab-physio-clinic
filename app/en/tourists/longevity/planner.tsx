@@ -33,7 +33,7 @@ export default function Planner(){
   const message="Hello TREHAB, I’m planning a "+count+"-day trip to Chiang Rai. Could you confirm the fee and available appointments? My dates are: "
   function selectDay(n:number){setDay(n);setIndex(0)}
   return <section id="plan" className={s.plan}>
-    <small>Route planner · Chiang Rai</small><h2>Follow the pins, one day at a time</h2>
+    <small>Self-guided itinerary</small><h2>How long are you staying?</h2><p>Choose a day, then tap a stop to see its map. Each route includes a physiotherapist’s tip for staying active as you age.</p>
     <div className={s.controls}>{[1,2,3].map(n=><button key={n} aria-pressed={n===count} onClick={()=>{setCount(n);if(day>=n)selectDay(n-1)}}>{n} {n===1?"day":"days"}</button>)}
       <label><input type="checkbox" checked={easy} onChange={e=>setEasy(e.target.checked)}/> Less walking</label>
     </div>
@@ -47,6 +47,7 @@ export default function Planner(){
       {stop.pic<0&&<a href="#book">Check clinic hours &amp; book ↓</a>}
       <a className={s.go} href={directions} target="_blank" rel="noreferrer">Get directions · A → B ↗</a></div>
       <div className={s.pin}>
+        <div className={s.preview}><img key={stop.name} src={stop.pic<0?"/assets/manual-therapy.png":"/assets/chiangrai-city-"+stop.pic+".jpg"} alt="" loading="lazy"/><strong>{stop.name}</strong></div>
         <iframe key={stop.query} loading="lazy" title={"Map: "+stop.name} src={"https://www.google.com/maps?q="+places[index]+"&z=16&output=embed"}/>
         <a href={stop.pic<0?"https://maps.app.goo.gl/NsX5Si1m41ZtNC5F7":"https://www.google.com/maps/search/?api=1&query="+places[index]} target="_blank" rel="noreferrer">{index?"B":"A"} · {stop.name} ↗</a>
       </div>
